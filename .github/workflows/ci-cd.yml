@@ -1,0 +1,32 @@
+name: Calculator CI/CD
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest -v
+
+  simulate-deploy:
+    name: Simulate deployment
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print deployment message
+        run: echo "Deployed"
